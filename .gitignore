@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Data and Results
+data/
+results/
+experiments/
+*.log
+*.pdf
+*.eps
+
+# IDEs
+.vscode/
+.idea/
+.DS_Store

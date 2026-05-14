@@ -1,0 +1,35 @@
+# Main Experiment Configuration for FedTSFM-DP
+# Matches Table 1 and Section 4.1
+
+experiment:
+  name: "fedtsfm_dp_main"
+  seed: 42
+  device: "cuda"
+
+model:
+  backbone: "google/timesfm-1.0-200m"  # Foundation model
+  lora_rank: 8                         # Section 3.3
+  lora_alpha: 16
+  num_heads_covariate: 4               # Section 3.4
+  input_dim: 1
+  covariate_dim: 5                     # weather + calendar
+
+privacy:
+  epsilon: 4.0                         # Target budget (Section 5.1)
+  delta: 1e-5
+  base_sigma: 0.5                      # Global noise scale
+  kappa: 1.0                           # Sensitivity multiplier
+  num_blocks: 24                       # Temporal blocks
+
+federated:
+  num_clients: 10
+  participation_rate: 1.0
+  local_epochs: 1
+  global_rounds: 50
+  learning_rate: 1e-4
+
+data:
+  dataset: "uk_dale"                   # Section 4.1
+  batch_size: 32
+  seq_len: 512
+  pred_len: 24
